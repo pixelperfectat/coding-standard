@@ -12,6 +12,11 @@ Shared coding standard + QA toolchain for PixelPerfect Magento modules. Bump thi
 - **The pinned QA tools** as dependencies (phpcs, magento-coding-standard, phpstan,
   bitexpert/phpstan-magento, parallel-lint, composer-normalize) — so consuming modules only
   add this one package (+ their own `phpunit`).
+- **`bin/check-module-packaging.php`** — enforces the packaging rule: a feature gets its own module
+  only when its code needs a package or Magento module that a shop may not have installed or
+  enabled (Hyvä Checkout, GraphQL, MSI, a third-party module). It fails on a `-luma`, `-hyva` or
+  `-hyva-theme` module, on code that uses an optional package without declaring it in `require`
+  or `suggest`, and on a `<core>-<target>` companion that declares no optional package.
 
 ## Keeping the toolchain current
 A weekly pipeline schedule runs the `toolchain:drift` job (`ci/check-toolchain-drift.php`). It
