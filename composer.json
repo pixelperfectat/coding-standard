@@ -25,6 +25,7 @@
     "bin": [
         "bin/check-module-boundaries.php",
         "bin/check-xml-class-refs.php",
-        "bin/check-framework-internals.php"
+        "bin/check-framework-internals.php",
+        "bin/check-module-packaging.php"
     ]
 }
